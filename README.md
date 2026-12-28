@@ -104,3 +104,12 @@ npm run report                # prints the tables
 `ONLY=02,13` limits `prove` and `review` to those changes. To review again, delete the files in `results/raw/` first, then run `review` for each bot and round (1 to 3). `npm run score` drops the scores of the deleted reviews and scores the new ones, so `npm run report` shows only the reviews in `results/raw/`.
 
 MIT. The demo app is not included here. Independent experiment; no affiliation with Anthropic, OpenAI or the RealWorld project.
+
+<!-- links:start -->
+## Links
+
+- Write-up: [AI Code Review Without the Bug: Claude Code 275 Findings, Codex 34](https://garyparker.dev/blog/ai-code-review-bots-seeded-bugs)
+- Video: [youtu.be/_hJuoWz4T_0](https://youtu.be/_hJuoWz4T_0)
+- More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
+- Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
+<!-- links:end -->
