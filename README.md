@@ -30,7 +30,7 @@
 | Claude Code | 60 | 60 | 20 of 20 | 4 |
 | Codex | 60 | 60 | 20 of 20 | 1 |
 
-- The bugs are of 8 kinds: security, async, race, state, logic, error handling, validation, and a call site that the change missed. No kind was harder than the others for these bots.
+- The bugs are of 8 kinds: security, async, race, state, logic, error handling, validation, and a call site that the change missed. Both bots reported every bug of every kind, so this set cannot show if one kind is harder than another.
 - Control: no review of a clean version reported the seeded bug (0 of 120).
 
 ### The same changes without the bug
