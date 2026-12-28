@@ -96,10 +96,10 @@ npm run setup                 # downloads the app
 npm run prove                 # about 1 minute, writes results/proof.json
 npm run review -- claude 1    # bot and round; skips results that exist in results/raw/
 npm run review -- codex 1
-npm run score                 # scores new reviews, writes results/scores.json
+npm run score                 # scores reviews without a current score, writes results/scores.json
 npm run report                # prints the tables
 ```
 
-`ONLY=02,13` limits `prove` and `review` to those changes. To review again, delete the files in `results/raw/` first.
+`ONLY=02,13` limits `prove` and `review` to those changes. To review again, delete the files in `results/raw/` first, then run `review` for each bot and round (1 to 3). `npm run score` drops the scores of the deleted reviews and scores the new ones, so `npm run report` shows only the reviews in `results/raw/`.
 
 MIT. The demo app is not included here. Independent experiment; no affiliation with Anthropic, OpenAI or the RealWorld project.

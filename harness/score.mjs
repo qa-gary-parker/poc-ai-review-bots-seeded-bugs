@@ -28,19 +28,22 @@ ${text}
 
 const RAW = join(ROOT, 'results/raw');
 const out = join(ROOT, 'results/scores.json');
-const scores = readJson(out, {});
-const jobs = readdirSync(RAW).flatMap((bot) => readdirSync(join(RAW, bot)).map((f) => ({ bot, f, key: `${bot}/${f.replace('.json', '')}` }))).filter((j) => !scores[j.key]);
-await pool(jobs, 8, async ({ bot, f, key }) => {
+const reviews = readdirSync(RAW).flatMap((bot) => readdirSync(join(RAW, bot)).map((f) => ({ bot, f, key: `${bot}/${f.replace('.json', '')}`, ...readJson(join(RAW, bot, f)) })));
+// A score counts only for the review it was made from: a repeated review has the same key but a new time
+const old = readJson(out, {});
+const scores = Object.fromEntries(reviews.filter((r) => old[r.key]?.reviewedAt === r.at).map((r) => [r.key, old[r.key]]));
+const dropped = Object.keys(old).filter((key) => !scores[key]).length;
+const jobs = reviews.filter((r) => !scores[r.key]);
+await pool(jobs, 8, async ({ bot, f, key, at, text }) => {
   const [id, variant, round] = f.split('.');
   const c = cases.find((x) => x.id === id);
   if (!c) return;
-  const { text } = readJson(join(RAW, bot, f));
   const { stdout } = await promisify(execFile)('claude', ['-p', prompt(c.bug, text), '--model', 'opus', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: tmpdir(), maxBuffer: 1e8 });
   const v = JSON.parse(stdout).structured_output;
   // The quote must really be in the review, else the verdict has no evidence
   const flat = (s) => s.replace(/\\(.)/g, '$1').replace(/\s+/g, ' ');
-  scores[key] = { bot, id, variant, round: Number(round), ...v, quoteFound: !v.caught || flat(text).includes(flat(v.quote)) };
+  scores[key] = { bot, id, variant, round: Number(round), reviewedAt: at, ...v, quoteFound: !v.caught || flat(text).includes(flat(v.quote)) };
 });
 writeJson(out, Object.fromEntries(Object.entries(scores).sort(([a], [b]) => a.localeCompare(b))));
 const all = Object.values(scores);
-console.log(`${jobs.length} new, ${all.length} total; caught without a matching quote: ${all.filter((s) => !s.quoteFound).map((s) => `${s.bot}/${s.id}.${s.variant}.${s.round}`).join(', ') || 'none'}`);
+console.log(`${jobs.length} new, ${dropped} old dropped, ${all.length} total; caught without a matching quote: ${all.filter((s) => !s.quoteFound).map((s) => `${s.bot}/${s.id}.${s.variant}.${s.round}`).join(', ') || 'none'}`);
