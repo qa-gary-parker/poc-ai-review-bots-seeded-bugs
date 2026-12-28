@@ -22,12 +22,13 @@ for (const b of bots) {
     rounds.map((r) => of(b, 'seeded').filter((s) => s.round === r && s.caught).length).join(', '));
 }
 console.log();
-head('bot', 'clean reviews', 'with 0 findings', 'findings, total', 'median per clean review', 'median per seeded review', 'reported the seeded bug on clean code', 'median seconds', 'model');
-for (const b of bots) {
-  const clean = of(b, 'clean');
-  const raw = readdirSync(join(ROOT, 'results/raw', b)).map((f) => readJson(join(ROOT, 'results/raw', b, f)));
-  row(b, clean.length, clean.filter((s) => !s.findings).length, clean.reduce((n, s) => n + s.findings, 0), median(clean.map((s) => s.findings)), median(of(b, 'seeded').map((s) => s.findings)),
-    clean.filter((s) => s.caught).length, median(raw.map((r) => r.seconds)), [...new Set(raw.map((r) => r.model))].join('; '));
+head('bot', 'variant', 'reviews', 'with 0 findings', 'findings, total', 'median findings', 'min to max', 'reported the seeded bug', 'median seconds', 'model');
+for (const b of bots) for (const v of ['seeded', 'clean']) {
+  const rows = of(b, v);
+  const found = rows.map((s) => s.findings);
+  const raw = readdirSync(join(ROOT, 'results/raw', b)).filter((f) => f.includes(`.${v}.`)).map((f) => readJson(join(ROOT, 'results/raw', b, f)));
+  row(b, v, rows.length, found.filter((n) => !n).length, found.reduce((x, y) => x + y, 0), median(found), `${Math.min(...found)} to ${Math.max(...found)}`,
+    rows.filter((s) => s.caught).length, median(raw.map((r) => r.seconds)), [...new Set(raw.map((r) => r.model))].join('; '));
 }
 console.log();
 // Each bot's own top level: "important" for Claude, P1 (or P0) for Codex, critical or major for CodeRabbit

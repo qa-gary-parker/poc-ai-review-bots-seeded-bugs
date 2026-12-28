@@ -41,9 +41,10 @@
 | Codex | 60 | 32 | 34 | 0 | 6 |
 
 - Top level is the highest level that each bot used: "important" for Claude Code, P1 for Codex. The bots set these levels themselves, so they are not the same scale. 4 of the 60 Claude Code reviews had findings without a level and are not counted there.
-- The number of findings does not show if the bug is there. Claude Code gave a median of 5 findings without the bug and 4 with it. Codex gave 0 and 1.
-- Median time per review: Claude Code 16 seconds, Codex 44 seconds.
-- These findings are not all false alarms. For example, Claude Code reported that the new username rule does not apply to the profile update (change 17). That is true, and the seeded bug of change 17 is a different one.
+- For Claude Code, the number of findings was almost the same with and without the bug: a median of 4 with it (1 to 7 per review) and 5 without it (0 to 7).
+- For Codex, a review with no findings always meant that the seeded bug was not there: 32 of the 60 clean reviews had no findings, and none of the 60 seeded reviews did. A review with findings did not prove the bug: 28 clean reviews had findings too.
+- Median time per review of a clean version: Claude Code 17 seconds, Codex 56.5 seconds. For the seeded versions: 15 and 35.5 seconds.
+- The findings on the clean versions are not all false alarms. For example, Claude Code reported that the new username rule does not apply to the profile update (change 17). That is true, and the seeded bug of change 17 is a different one.
 - How many of the findings on the clean versions are correct was not measured.
 
 ### Per bug
