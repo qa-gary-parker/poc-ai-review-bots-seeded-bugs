@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:38:44.058Z",
+  "seconds": 12,
+  "model": "claude-sonnet-5-5",
+  "costUsd": 0.0383463,
+  "text": "```json\n[\n  {\n    \"file\": \"src/app/routes/article/article.service.ts\",\n    \"line\": 12,\n    \"summary\": \"`orAuthorQuery` is assigned the module-level `PUBLIC_AUTHORS` array, not a copy of it. The `orAuthorQuery.push({ id: { equals: id } })` call below then changes the shared constant. Every logged-in request adds another author id to the array, and the ids are never removed. Fix: copy the array, for example `const orAuthorQuery = [...PUBLIC_AUTHORS];`. You could also make the constant `readonly` or frozen so a push fails to compile.\",\n    \"failure_scenario\": \"User A (id 1) calls getArticles, so `PUBLIC_AUTHORS` becomes `[{demo}, {id: 1}]`. An anonymous user, or user B (id 2), then calls getArticles. The `OR` filter now includes author id 1, so they see user A's non-demo articles. The array also keeps growing with each authenticated request, which makes the query bigger over time. This is a data leak across users.\",\n    \"severity\": \"important\"\n  }\n]\n```"
+}

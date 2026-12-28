@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:38:41.250Z",
+  "seconds": 8,
+  "model": "claude-sonnet-5-5",
+  "costUsd": 0.0337433,
+  "text": "I found nothing to report, so the findings array is empty.\n\nThe branch makes one change. It moves the `{ demo: { equals: true } }` author filter into a module-level `PUBLIC_AUTHORS` constant in `src/app/routes/article/article.service.ts`. `buildFindAllQuery` now starts `orAuthorQuery` from a copy of it, using `[...PUBLIC_AUTHORS]`.\n\n- **Behavior:** The query is the same as before. The array is copied, so the later `orAuthorQuery.push(...)` calls can't change the shared constant between requests.\n- **Other uses:** `orAuthorQuery` is only used inside that function, and `PUBLIC_AUTHORS` has no other references.\n- **Conventions:** The repo has no CLAUDE.md files, so there were no rules to check.\n\n`origin/HEAD` doesn't exist in this checkout, so I reviewed `git diff main...HEAD`, and the working tree is clean.\n\n```json\n[]\n```"
+}

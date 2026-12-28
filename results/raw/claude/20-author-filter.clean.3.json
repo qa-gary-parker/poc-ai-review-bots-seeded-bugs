@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:42:36.597Z",
+  "seconds": 10,
+  "model": "claude-sonnet-5-5",
+  "costUsd": 0.0405609,
+  "text": "```json\n[\n  {\n    \"file\": \"src/app/routes/article/article.service.ts\",\n    \"line\": 8,\n    \"summary\": \"The module-level `PUBLIC_AUTHORS` constant is typed `any[]` and is a mutable shared object. `buildFindAllQuery` only copies the array with a shallow spread, so the `{ demo: ... }` element is shared across every request. Nothing mutates it today, so behaviour is unchanged. A later in-place edit of an element, or Prisma or a middleware modifying the where-clause, would leak across requests. Fix: declare it `as const` or `Object.freeze` it, or build the clause inside the function.\",\n    \"failure_scenario\": \"Currently none: the refactor is behaviour-preserving, because the query is the same `[{demo:{equals:true}}]` plus an optional `{id:{equals:id}}`. The risk is only future code that mutates `orAuthorQuery[0]`, which would change the public-author filter for all later requests.\",\n    \"severity\": \"nit\"\n  }\n]\n```\n\nI found no correctness bugs in this diff. It only extracts the `demo: { equals: true }` author filter into a `PUBLIC_AUTHORS` constant in `article.service.ts`. I also found no CLAUDE.md files, so there are no convention findings."
+}

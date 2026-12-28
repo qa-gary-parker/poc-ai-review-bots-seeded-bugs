@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-28",
+  "node": "v24.14.1",
+  "platform": "darwin arm64",
+  "claudeCode": "2.1.358 (Claude Code)",
+  "codex": "codex-cli 0.146.0",
+  "app": {
+    "repo": "gothinkster/node-express-realworld-example-app",
+    "commit": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b"
+  }
+}

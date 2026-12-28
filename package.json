@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "setup": "node harness/setup.mjs",
-    "prove": "node harness/prove.mjs"
+    "prove": "node harness/prove.mjs",
+    "review": "node harness/review.mjs",
+    "score": "node harness/score.mjs",
+    "report": "node harness/report.mjs"
   },
   "devDependencies": {
     "pg": "8.16.3"
