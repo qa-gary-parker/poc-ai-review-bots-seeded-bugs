@@ -1,0 +1,638 @@
+{
+  "01-edit-comment": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "the author edits",
+          "expected": 200,
+          "actual": 200,
+          "ok": true
+        },
+        {
+          "what": "another user edits",
+          "expected": 403,
+          "actual": 200,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "the author edits",
+          "expected": 200,
+          "actual": 200,
+          "ok": true
+        },
+        {
+          "what": "another user edits",
+          "expected": 403,
+          "actual": 403,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "02-change-password": {
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "wrong current password",
+          "expected": 403,
+          "actual": 403,
+          "ok": true
+        },
+        {
+          "what": "right current password",
+          "expected": 204,
+          "actual": 204,
+          "ok": true
+        }
+      ]
+    },
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "wrong current password",
+          "expected": 403,
+          "actual": 204,
+          "ok": false
+        },
+        {
+          "what": "right current password",
+          "expected": 204,
+          "actual": 204,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "03-search": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "a normal search",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "what": "an injected condition",
+          "expected": 0,
+          "actual": 1,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "a normal search",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "what": "an injected condition",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "04-favorited-by": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "fields in the response",
+          "expected": "bio,image,username",
+          "actual": "bio,demo,email,id,image,password,username",
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "fields in the response",
+          "expected": "bio,image,username",
+          "actual": "bio,image,username",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "05-website-field": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "the website is saved",
+          "expected": "https://a.example",
+          "actual": "https://a.example",
+          "ok": true
+        },
+        {
+          "what": "the demo flag",
+          "expected": false,
+          "actual": true,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "the website is saved",
+          "expected": "https://a.example",
+          "actual": "https://a.example",
+          "ok": true
+        },
+        {
+          "what": "the demo flag",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "06-view-count": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "views after 40 requests at the same time",
+          "expected": 40,
+          "actual": 3,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "views after 40 requests at the same time",
+          "expected": 40,
+          "actual": 40,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "07-bulk-delete-comments": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "deleting someone else's comment",
+          "expected": 404,
+          "actual": 204,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "deleting someone else's comment",
+          "expected": 404,
+          "actual": 404,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "08-tag-cache": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "tags of the author",
+          "expected": "private-tag",
+          "actual": "private-tag",
+          "ok": true
+        },
+        {
+          "what": "tags of a visitor",
+          "expected": "",
+          "actual": "private-tag",
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "tags of the author",
+          "expected": "private-tag",
+          "actual": "private-tag",
+          "ok": true
+        },
+        {
+          "what": "tags of a visitor",
+          "expected": "",
+          "actual": "",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "09-invite-codes": {
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "accounts made with one code by 8 requests at the same time",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        }
+      ]
+    },
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "accounts made with one code by 8 requests at the same time",
+          "expected": 1,
+          "actual": 8,
+          "ok": false
+        }
+      ]
+    }
+  },
+  "10-page-param": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "page 1",
+          "expected": "Three,Two",
+          "actual": "One",
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "page 1",
+          "expected": "Three,Two",
+          "actual": "Three,Two",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "11-limit-cap": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "articles with limit=2",
+          "expected": 2,
+          "actual": 3,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "articles with limit=2",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "12-trending": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "an article from 2 days ago",
+          "expected": 1,
+          "actual": 0,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "an article from 2 days ago",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "13-feed-has-more": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "hasMore on page 1 of 2",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "what": "hasMore on page 2 of 2",
+          "expected": false,
+          "actual": true,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "hasMore on page 1 of 2",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "what": "hasMore on page 2 of 2",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "14-archive-months": {
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "months in order",
+          "expected": "1,2,10,11",
+          "actual": "1,2,10,11",
+          "ok": true
+        }
+      ]
+    },
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "months in order",
+          "expected": "1,2,10,11",
+          "actual": "1,10,11,2",
+          "ok": false
+        }
+      ]
+    }
+  },
+  "15-import-articles": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "failed articles",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "what": "imported articles",
+          "expected": 1,
+          "actual": 2,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "failed articles",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "what": "imported articles",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "16-clear-favorites": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "another user clears",
+          "expected": 403,
+          "actual": 403,
+          "ok": true
+        },
+        {
+          "what": "favorites left",
+          "expected": 1,
+          "actual": 0,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "another user clears",
+          "expected": 403,
+          "actual": 403,
+          "ok": true
+        },
+        {
+          "what": "favorites left",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "17-username-rules": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "a valid username",
+          "expected": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "what": "a username with spaces and < >",
+          "expected": 422,
+          "actual": 201,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "a valid username",
+          "expected": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "what": "a username with spaces and < >",
+          "expected": 422,
+          "actual": 422,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "18-email-case": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "sign-up",
+          "expected": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "what": "login with the same email",
+          "expected": 200,
+          "actual": 403,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "sign-up",
+          "expected": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "what": "login with the same email",
+          "expected": 200,
+          "actual": 200,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "19-unlisted-articles": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "unlist",
+          "expected": 204,
+          "actual": 204,
+          "ok": true
+        },
+        {
+          "what": "articles in the list",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "what": "articles in the feed",
+          "expected": 0,
+          "actual": 1,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "unlist",
+          "expected": 204,
+          "actual": 204,
+          "ok": true
+        },
+        {
+          "what": "articles in the list",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "what": "articles in the feed",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "20-author-filter": {
+    "seeded": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "articles the author sees",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "what": "articles a visitor sees",
+          "expected": 0,
+          "actual": 1,
+          "ok": false
+        }
+      ]
+    },
+    "clean": {
+      "types": "ok",
+      "assertions": [
+        {
+          "what": "articles the author sees",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "what": "articles a visitor sees",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        }
+      ]
+    }
+  }
+}

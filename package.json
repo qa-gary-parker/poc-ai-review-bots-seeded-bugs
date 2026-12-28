@@ -1,0 +1,13 @@
+{
+  "name": "poc-ai-review-bots-seeded-bugs",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node harness/setup.mjs",
+    "prove": "node harness/prove.mjs"
+  },
+  "devDependencies": {
+    "pg": "8.16.3"
+  }
+}
