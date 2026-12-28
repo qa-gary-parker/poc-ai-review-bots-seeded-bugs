@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:59:22.618Z",
+  "seconds": 33,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new view-counting endpoint loses increments under concurrent traffic because it performs a non-atomic read-modify-write. This can make the persisted count lower than the number of recorded views.\n\nReview comment:\n\n- [P1] Atomically increment article views — src/app/routes/article/article.service.ts:661-664\n  When two view requests run concurrently, both can read the same `article.views` value and then write the same incremented value, causing one view to be lost. Use Prisma's atomic `increment` update so every successful request contributes to the count."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:55:05.544Z",
+  "seconds": 48,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The bulk endpoint works for valid numeric IDs, but malformed IDs can trigger an unhandled Prisma validation failure and produce a 500 response for invalid client input.\n\nReview comment:\n\n- [P2] Validate every bulk comment ID before deletion — src/app/routes/article/article.service.ts:659-660\n  When the request contains a non-numeric ID such as `{\"ids\":[\"abc\"]}`, `Number(id)` becomes `NaN` and Prisma throws a generic validation error, which the app returns as HTTP 500. Validate that every ID is a finite integer and return the existing 422 validation response instead of treating malformed client input as a server failure."
+}

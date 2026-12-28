@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:06:50.346Z",
+  "seconds": 70,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The implementation adds the schema migration, restricts unlisted articles from article lists and feeds, and preserves direct-link access while enforcing author-only unlisting."
+}

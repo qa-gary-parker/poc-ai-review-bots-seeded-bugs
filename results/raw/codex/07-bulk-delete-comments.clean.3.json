@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:03:09.586Z",
+  "seconds": 56,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The bulk endpoint works for valid numeric IDs, but malformed request values can produce server errors or unintended coercion instead of a validation response.\n\nReview comment:\n\n- [P2] Validate every bulk-delete ID before deleting — src/app/routes/article/article.service.ts:659-660\n  When `ids` contains a non-numeric value such as `\"abc\"`, `Number(id)` produces `NaN`, which Prisma rejects and the endpoint returns as a 500 instead of a client validation error; values such as `null` and `\"\"` are also silently coerced. Validate that every ID is a finite positive integer before starting the deletion loop."
+}

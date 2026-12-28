@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:49:10.177Z",
+  "seconds": 29,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new cache ignores the user-specific input used to compute the tag list, causing incorrect and potentially cross-user data exposure.\n\nReview comment:\n\n- [P1] Key the tag cache by user id — src/app/routes/tag/tag.service.ts:8-9\n  Because `getTags` includes the optional user id in its query, this single cache entry causes the first request's result to be returned to all subsequent callers for up to 60 seconds. An authenticated user's tags can therefore be exposed to anonymous or other users, while authenticated users may receive another user's results; use separate cache entries per id or only cache the public result."
+}

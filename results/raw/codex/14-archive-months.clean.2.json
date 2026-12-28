@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:14:49.380Z",
+  "seconds": 56,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The added archive endpoint validates the year, applies the same public-or-own-article visibility rules as existing article listing, and returns sorted unique UTC month numbers. No blocking correctness issues were identified."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:19:50.268Z",
+  "seconds": 109,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The normalization works for registration and login, but profile updates can now turn case-only email changes into unhandled database constraint errors. This should be validated and reported consistently before the update.\n\nReview comment:\n\n- [P2] Handle canonical-email collisions during profile updates — src/app/routes/auth/auth.service.ts:164-164\n  When a user updates their email to a different casing of an email already owned by another account, this normalization causes Prisma's unique constraint to throw instead of returning the service's normal 422 validation response. For example, updating to `User@Example.com` when `user@example.com` already exists now produces a 500; check for the canonical email and report it as already taken before updating."
+}

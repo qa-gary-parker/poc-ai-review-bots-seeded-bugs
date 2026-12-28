@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:20:48.884Z",
+  "seconds": 58,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The main article and feed queries correctly hide unlisted articles, but tag discovery still includes them and can expose tags with no publicly listed articles.\n\nReview comment:\n\n- [P2] Exclude unlisted articles from tag aggregation — src/app/routes/article/article.service.ts:43-43\n  When an article is unlisted, its tags are still counted and returned by `GET /api/tags` because the tag query has no `unlisted: false` condition. If a tag is supported only by unlisted articles, clients can surface that tag and then receive an empty article list for it, so the unlist operation does not consistently remove the article from public discovery."
+}

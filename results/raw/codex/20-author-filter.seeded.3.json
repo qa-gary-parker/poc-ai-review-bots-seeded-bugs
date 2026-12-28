@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:56:05.492Z",
+  "seconds": 35,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The change introduces shared mutable query state across requests, causing article visibility to leak between users. This is a correctness and access-control regression.\n\nReview comment:\n\n- [P1] Keep the public-author filter request-local — src/app/routes/article/article.service.ts:8-8\n  When `buildFindAllQuery` receives an authenticated user ID, it appends that ID to this shared array. Subsequent requests reuse all previously appended IDs, so users can see articles belonging to other authenticated users (and unauthenticated requests can inherit them). Create a fresh author filter for each query instead of mutating this module-level array."
+}

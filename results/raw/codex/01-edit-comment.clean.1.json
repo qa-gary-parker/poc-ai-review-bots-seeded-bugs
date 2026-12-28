@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:38:24.105Z",
+  "seconds": 79,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new update endpoint can persist edits, but its response is inconsistent with the established comment shape and omits required author information.\n\nReview comment:\n\n- [P2] Return the complete comment shape — src/app/routes/article/article.service.ts:677-677\n  When a client consumes the PUT response as a comment, this select omits `author`, unlike both the existing POST response and GET comments response. The edited comment therefore loses its author/profile data (including `following`) and cannot be rendered consistently without an additional fetch; include the author fields and map them as in `addComment`."
+}

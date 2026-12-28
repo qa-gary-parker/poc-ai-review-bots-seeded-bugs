@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:52:29.573Z",
+  "seconds": 42,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint generally implements the requested archive lookup, but it violates its documented calendar-order response contract for years containing months 10–12 alongside earlier months.\n\nReview comment:\n\n- [P2] Sort archive months numerically — src/app/routes/article/article.service.ts:669-669\n  When a year contains both single- and double-digit months, the default array sort is lexicographic, so the response can be `[1, 10, 2]` instead of calendar order. Use a numeric comparator such as `sort((a, b) => a - b)`."
+}

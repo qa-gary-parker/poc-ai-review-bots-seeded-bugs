@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:50:44.356Z",
+  "seconds": 45,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The patch adds unlisting but does not consistently exclude unlisted articles from all article feeds. Followers can still see unlisted articles in `/articles/feed`.\n\nReview comment:\n\n- [P1] Exclude unlisted articles from the followed feed — src/app/routes/article/article.service.ts:43-43\n  When a user follows an author, `getFeed` still counts and returns that author's unlisted articles because its `where` clauses do not include `unlisted: false`. This means unlisting only hides the article from the global list while it remains visible in followers' feeds; apply the same filter to both feed queries."
+}

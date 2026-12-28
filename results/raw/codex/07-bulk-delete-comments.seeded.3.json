@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:48:40.788Z",
+  "seconds": 36,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new bulk-delete endpoint reports success before its deletions complete and does not propagate deletion failures reliably, so its core behavior is incorrect.\n\nReview comment:\n\n- [P1] Await each bulk deletion before returning — src/app/routes/article/article.service.ts:659-661\n  Using `forEach` with an async callback does not await any deletion, so this function resolves and the controller returns `204` while comments may still exist. It also allows later deletions to continue after a failure, despite the documented “stops at the first one that fails” behavior; await the operations sequentially (or otherwise await and propagate their promises)."
+}

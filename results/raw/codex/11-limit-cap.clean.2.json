@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:12:02.504Z",
+  "seconds": 52,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The regular article listing is capped, but the feed listing remains able to request arbitrarily large pages, leaving a related article-list endpoint unprotected.\n\nReview comment:\n\n- [P2] Apply the page-size cap to feed pagination — src/app/routes/article/article.service.ts:10-10\n  The cap is only used by `getArticles`, so authenticated requests to `/articles/feed?limit=100000` still pass the unrestricted value to `getFeed` and can load an arbitrarily large result set. Apply the same bounded parsing to the feed endpoint if the page-size cap is intended to protect all article-list queries."
+}

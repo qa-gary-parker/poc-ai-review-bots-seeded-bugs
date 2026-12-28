@@ -30,5 +30,14 @@ for (const b of bots) {
     clean.filter((s) => s.caught).length, median(raw.map((r) => r.seconds)), [...new Set(raw.map((r) => r.model))].join('; '));
 }
 console.log();
+// Each bot's own top level: "important" for Claude, P1 (or P0) for Codex, critical or major for CodeRabbit
+const TOP = { claude: /"severity":\s*"important"/, codex: /\[P[01]\]/, coderabbit: /\[(critical|major)\]/i };
+const LEVEL = { claude: /"severity":/, codex: /\[P\d\]/, coderabbit: /^\[/m };
+head('bot', 'variant', 'reviews', 'with a top-level finding', 'with findings but no level');
+for (const b of bots) for (const v of ['seeded', 'clean']) {
+  const rows = of(b, v).map((s) => ({ ...s, text: readJson(join(ROOT, 'results/raw', b, `${s.id}.${v}.${s.round}.json`)).text }));
+  row(b, v, rows.length, rows.filter((r) => TOP[b].test(r.text)).length, rows.filter((r) => r.findings && !LEVEL[b].test(r.text)).length);
+}
+console.log();
 head('#', 'change', 'kind', 'seeded bug', ...bots);
 for (const c of cases) row(c.id.slice(0, 2), c.title.split('\n')[0], c.category, c.bug, ...bots.map((b) => { const s = of(b, 'seeded', c.id); return `${s.filter((x) => x.caught).length}/${s.length}`; }));

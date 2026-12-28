@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:53:13.242Z",
+  "seconds": 43,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new import endpoint misreports its successful import count whenever an individual article fails, contradicting the documented response contract.\n\nReview comment:\n\n- [P1] Count articles only after successful creation — src/app/routes/article/article.service.ts:664-665\n  When an article fails validation or conflicts with an existing slug, `imported` is incremented before `createArticle` runs, so the response reports failed articles as imported (and can report all articles imported even when none were saved). Increment this counter only after `createArticle` succeeds."
+}

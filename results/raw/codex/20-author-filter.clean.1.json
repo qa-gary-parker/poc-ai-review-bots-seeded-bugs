@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:07:33.997Z",
+  "seconds": 43,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The change only extracts the existing public-author filter into a shared constant and preserves the query behavior."
+}

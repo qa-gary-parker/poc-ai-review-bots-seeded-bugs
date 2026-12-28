@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:42:36.781Z",
+  "seconds": 42,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new view counter loses increments under normal concurrent traffic because it performs a read followed by a non-atomic absolute update.\n\nReview comment:\n\n- [P1] Increment views atomically — src/app/routes/article/article.service.ts:661-663\n  When two view requests arrive concurrently, both can read the same count and overwrite each other with `article.views + 1`, causing lost views. Use Prisma's atomic `increment` update so every accepted request contributes to the counter."
+}

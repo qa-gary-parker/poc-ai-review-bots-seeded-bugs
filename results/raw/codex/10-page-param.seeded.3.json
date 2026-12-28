@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:50:17.667Z",
+  "seconds": 29,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new page-based pagination is off by one for every valid page number, causing requests to return the wrong article slice.\n\nReview comment:\n\n- [P1] Subtract one when converting page to offset — src/app/routes/article/article.service.ts:73-73\n  For the documented 1-based `page` parameter, `page=1` currently skips `limit` articles and returns the second page, while `page=2` returns the third. Compute the offset as `(page - 1) * limit` so the first page starts at offset zero."
+}

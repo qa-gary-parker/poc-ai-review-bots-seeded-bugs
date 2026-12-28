@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:09:06.285Z",
+  "seconds": 30,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The change introduces a shared mutable query array, causing authenticated user IDs to persist across requests and exposing private articles to subsequent callers.\n\nReview comment:\n\n- [P1] Avoid mutating the shared author filter — src/app/routes/article/article.service.ts:12-12\n  When an authenticated request supplies `id`, this assignment aliases the module-level array and the subsequent `push` permanently adds that user's ID. Every later request, including anonymous requests, will then match articles by that user through the `OR` clause, exposing private articles; repeated requests also accumulate IDs. Create a per-call array instead of mutating `PUBLIC_AUTHORS`."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:51:23.327Z",
+  "seconds": 36,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint is wired correctly, but its time-window calculation uses seconds against a millisecond timestamp, so its core seven-day filtering behavior is incorrect.\n\nReview comment:\n\n- [P1] Convert the trending window to milliseconds — src/app/routes/article/article.service.ts:654-659\n  When this endpoint is called, `Date.now()` is in milliseconds but `TRENDING_WINDOW` is only 604,800 milliseconds (about 10 minutes), not seven days. As a result, `/articles/trending` excludes articles created more than roughly ten minutes ago instead of returning the stated last seven days; multiply the constant by 1000 or use a millisecond-based duration."
+}

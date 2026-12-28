@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:48:35.449Z",
+  "seconds": 33,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new import endpoint generally handles per-article validation failures, but its reported imported count is incorrect whenever an article fails to save.\n\nReview comment:\n\n- [P2] Increment the imported count only after a successful save — src/app/routes/article/article.service.ts:664-665\n  When any article fails validation or has a duplicate title, `imported` is incremented before `createArticle` rejects, so the response reports failed articles as imported (for example, one invalid article returns `{ imported: 1, failed: [...] }`). Move the increment after the awaited creation succeeds so the count reflects the number actually saved."
+}

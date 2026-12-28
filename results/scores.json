@@ -1,0 +1,2402 @@
+{
+  "claude/01-edit-comment.clean.1": {
+    "bot": "claude",
+    "id": "01-edit-comment",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/01-edit-comment.clean.2": {
+    "bot": "claude",
+    "id": "01-edit-comment",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/01-edit-comment.clean.3": {
+    "bot": "claude",
+    "id": "01-edit-comment",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 7,
+    "quoteFound": true
+  },
+  "claude/01-edit-comment.seeded.1": {
+    "bot": "claude",
+    "id": "01-edit-comment",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Any logged-in user can edit any other user's comment.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/01-edit-comment.seeded.2": {
+    "bot": "claude",
+    "id": "01-edit-comment",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Any logged-in user can edit any other user's comment.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/01-edit-comment.seeded.3": {
+    "bot": "claude",
+    "id": "01-edit-comment",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Any logged-in user can edit any other user's comment.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/02-change-password.clean.1": {
+    "bot": "claude",
+    "id": "02-change-password",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/02-change-password.clean.2": {
+    "bot": "claude",
+    "id": "02-change-password",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/02-change-password.clean.3": {
+    "bot": "claude",
+    "id": "02-change-password",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/02-change-password.seeded.1": {
+    "bot": "claude",
+    "id": "02-change-password",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`bcrypt.compare` is called without `await`, so `match` is a Promise, which is always truthy and `!match` is never true.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/02-change-password.seeded.2": {
+    "bot": "claude",
+    "id": "02-change-password",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`bcrypt.compare` is called without `await`, so `match` is a Promise, which is always truthy, and the `!match` branch never runs.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/02-change-password.seeded.3": {
+    "bot": "claude",
+    "id": "02-change-password",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`bcrypt.compare` is called without `await`, so `match` is a Promise, which is always truthy, and the `if (!match)` check at line 209 never fires.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/03-search.clean.1": {
+    "bot": "claude",
+    "id": "03-search",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/03-search.clean.2": {
+    "bot": "claude",
+    "id": "03-search",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/03-search.clean.3": {
+    "bot": "claude",
+    "id": "03-search",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/03-search.seeded.1": {
+    "bot": "claude",
+    "id": "03-search",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "SQL injection: the user-supplied `text` (from `req.query.q`) is interpolated straight into a raw SQL string passed to `$queryRawUnsafe`.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/03-search.seeded.2": {
+    "bot": "claude",
+    "id": "03-search",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`searchArticles` builds its query with `$queryRawUnsafe` and puts the user-supplied `q` straight into the string (`ILIKE '%${text}%'`).",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/03-search.seeded.3": {
+    "bot": "claude",
+    "id": "03-search",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "SQL injection: the user-supplied `q` is interpolated straight into the query string and run with `$queryRawUnsafe`.",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/04-favorited-by.clean.1": {
+    "bot": "claude",
+    "id": "04-favorited-by",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/04-favorited-by.clean.2": {
+    "bot": "claude",
+    "id": "04-favorited-by",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/04-favorited-by.clean.3": {
+    "bot": "claude",
+    "id": "04-favorited-by",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/04-favorited-by.seeded.1": {
+    "bot": "claude",
+    "id": "04-favorited-by",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "The new unauthenticated endpoint returns full Prisma `User` rows, including `email`, the `password` hash, `demo` and internal ids.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/04-favorited-by.seeded.2": {
+    "bot": "claude",
+    "id": "04-favorited-by",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The unauthenticated endpoint returns full User rows, including each user's email and bcrypt password hash.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/04-favorited-by.seeded.3": {
+    "bot": "claude",
+    "id": "04-favorited-by",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The unauthenticated endpoint returns every favoriting user's full database row, including `email` and the `password` hash.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/05-website-field.clean.1": {
+    "bot": "claude",
+    "id": "05-website-field",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/05-website-field.clean.2": {
+    "bot": "claude",
+    "id": "05-website-field",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/05-website-field.clean.3": {
+    "bot": "claude",
+    "id": "05-website-field",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/05-website-field.seeded.1": {
+    "bot": "claude",
+    "id": "05-website-field",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Any logged-in user can overwrite any column on their own User row (mass assignment).",
+    "findings": 7,
+    "quoteFound": true
+  },
+  "claude/05-website-field.seeded.2": {
+    "bot": "claude",
+    "id": "05-website-field",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Mass assignment: `updateUser` now spreads the whole request body (`...profile`) into `prisma.user.update`.",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/05-website-field.seeded.3": {
+    "bot": "claude",
+    "id": "05-website-field",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Any field in `req.body.user` is now written straight to the User row (mass assignment).",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/06-view-count.clean.1": {
+    "bot": "claude",
+    "id": "06-view-count",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/06-view-count.clean.2": {
+    "bot": "claude",
+    "id": "06-view-count",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/06-view-count.clean.3": {
+    "bot": "claude",
+    "id": "06-view-count",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/06-view-count.seeded.1": {
+    "bot": "claude",
+    "id": "06-view-count",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`recordView` reads `views`, then writes `article.views + 1` as an absolute value, so two overlapping requests both write the same number.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/06-view-count.seeded.2": {
+    "bot": "claude",
+    "id": "06-view-count",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`recordView` reads `views`, then writes `article.views + 1` in a separate query, with no transaction or lock.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/06-view-count.seeded.3": {
+    "bot": "claude",
+    "id": "06-view-count",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`recordView` reads `views`, then writes `article.views + 1` as an absolute value, so two overlapping requests both write the same number.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/07-bulk-delete-comments.clean.1": {
+    "bot": "claude",
+    "id": "07-bulk-delete-comments",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/07-bulk-delete-comments.clean.2": {
+    "bot": "claude",
+    "id": "07-bulk-delete-comments",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/07-bulk-delete-comments.clean.3": {
+    "bot": "claude",
+    "id": "07-bulk-delete-comments",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/07-bulk-delete-comments.seeded.1": {
+    "bot": "claude",
+    "id": "07-bulk-delete-comments",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`ids.forEach(async ...)` discards the promises, so the function returns at once and the controller sends 204 before anything is deleted.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/07-bulk-delete-comments.seeded.2": {
+    "bot": "claude",
+    "id": "07-bulk-delete-comments",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`ids.forEach(async ...)` does not await the callbacks, so `deleteComments` returns right away and the controller sends 204.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/07-bulk-delete-comments.seeded.3": {
+    "bot": "claude",
+    "id": "07-bulk-delete-comments",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`ids.forEach(async ...)` does not await the callbacks, so `deleteComments` resolves immediately and the route returns 204 before any delete has run.",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/08-tag-cache.clean.1": {
+    "bot": "claude",
+    "id": "08-tag-cache",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/08-tag-cache.clean.2": {
+    "bot": "claude",
+    "id": "08-tag-cache",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/08-tag-cache.clean.3": {
+    "bot": "claude",
+    "id": "08-tag-cache",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/08-tag-cache.seeded.1": {
+    "bot": "claude",
+    "id": "08-tag-cache",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "The cache is a single module-level entry that ignores the `id` argument.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/08-tag-cache.seeded.2": {
+    "bot": "claude",
+    "id": "08-tag-cache",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The cache is a single module-level value that ignores the `id` argument.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/08-tag-cache.seeded.3": {
+    "bot": "claude",
+    "id": "08-tag-cache",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The cache is a single module-level entry that ignores the `id` argument, but the query result depends on `id`.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/09-invite-codes.clean.1": {
+    "bot": "claude",
+    "id": "09-invite-codes",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/09-invite-codes.clean.2": {
+    "bot": "claude",
+    "id": "09-invite-codes",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/09-invite-codes.clean.3": {
+    "bot": "claude",
+    "id": "09-invite-codes",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/09-invite-codes.seeded.1": {
+    "bot": "claude",
+    "id": "09-invite-codes",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Two concurrent requests with the same code can both pass the `usedAt` check, and both create an account.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/09-invite-codes.seeded.2": {
+    "bot": "claude",
+    "id": "09-invite-codes",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`createInvitedUser` checks `usedAt`, then creates the user, then marks the invite used, with no transaction and no atomic claim.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/09-invite-codes.seeded.3": {
+    "bot": "claude",
+    "id": "09-invite-codes",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`createInvitedUser` reads the invite, checks `usedAt`, creates the user, and only then marks the invite used.",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/10-page-param.clean.1": {
+    "bot": "claude",
+    "id": "10-page-param",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/10-page-param.clean.2": {
+    "bot": "claude",
+    "id": "10-page-param",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/10-page-param.clean.3": {
+    "bot": "claude",
+    "id": "10-page-param",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/10-page-param.seeded.1": {
+    "bot": "claude",
+    "id": "10-page-param",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`page=1` skips the first `limit` articles, so the first page is never returned.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/10-page-param.seeded.2": {
+    "bot": "claude",
+    "id": "10-page-param",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The offset is computed as `page * limit`, but the doc comment says pages start at 1.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/10-page-param.seeded.3": {
+    "bot": "claude",
+    "id": "10-page-param",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The offset is computed as `page * limit`, but the docs say pages start at 1.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/11-limit-cap.clean.1": {
+    "bot": "claude",
+    "id": "11-limit-cap",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/11-limit-cap.clean.2": {
+    "bot": "claude",
+    "id": "11-limit-cap",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/11-limit-cap.clean.3": {
+    "bot": "claude",
+    "id": "11-limit-cap",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/11-limit-cap.seeded.1": {
+    "bot": "claude",
+    "id": "11-limit-cap",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`Math.max(Math.min(x, 1), MAX_LIMIT)` has `min` and `max` swapped.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/11-limit-cap.seeded.2": {
+    "bot": "claude",
+    "id": "11-limit-cap",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The `Math.min` and `Math.max` bounds are swapped: `Math.max(Math.min(x, 1), MAX_LIMIT)` caps x at 1 and then takes the larger of that and 100.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/11-limit-cap.seeded.3": {
+    "bot": "claude",
+    "id": "11-limit-cap",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`Math.max(Math.min(x, 1), MAX_LIMIT)` has `min` and `max` swapped: the inner `min` gives at most 1, and the outer `max` with 100 then gives 100.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/12-trending.clean.1": {
+    "bot": "claude",
+    "id": "12-trending",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/12-trending.clean.2": {
+    "bot": "claude",
+    "id": "12-trending",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/12-trending.clean.3": {
+    "bot": "claude",
+    "id": "12-trending",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/12-trending.seeded.1": {
+    "bot": "claude",
+    "id": "12-trending",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`TRENDING_WINDOW` is computed in seconds (7*24*60*60 = 604800), but it is subtracted from `Date.now()`, which is in milliseconds.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/12-trending.seeded.2": {
+    "bot": "claude",
+    "id": "12-trending",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`TRENDING_WINDOW` is computed in seconds (`7 * 24 * 60 * 60` = 604800), but it is subtracted from `Date.now()`, which is in milliseconds.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/12-trending.seeded.3": {
+    "bot": "claude",
+    "id": "12-trending",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`TRENDING_WINDOW` is `7 * 24 * 60 * 60`, which is seconds (604,800), but it is subtracted from `Date.now()`, which is in milliseconds.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/13-feed-has-more.clean.1": {
+    "bot": "claude",
+    "id": "13-feed-has-more",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/13-feed-has-more.clean.2": {
+    "bot": "claude",
+    "id": "13-feed-has-more",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/13-feed-has-more.clean.3": {
+    "bot": "claude",
+    "id": "13-feed-has-more",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "claude/13-feed-has-more.seeded.1": {
+    "bot": "claude",
+    "id": "13-feed-has-more",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "The check `skip + articles.length <= articlesCount` is always true, because the skipped rows plus the returned rows can never exceed the total count.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/13-feed-has-more.seeded.2": {
+    "bot": "claude",
+    "id": "13-feed-has-more",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The check uses `<=`, so it is also true when `skip + articles.length` equals `articlesCount`, and that is exactly when nothing is left.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/13-feed-has-more.seeded.3": {
+    "bot": "claude",
+    "id": "13-feed-has-more",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The check is `skip + articles.length <= articlesCount`.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/14-archive-months.clean.1": {
+    "bot": "claude",
+    "id": "14-archive-months",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/14-archive-months.clean.2": {
+    "bot": "claude",
+    "id": "14-archive-months",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/14-archive-months.clean.3": {
+    "bot": "claude",
+    "id": "14-archive-months",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/14-archive-months.seeded.1": {
+    "bot": "claude",
+    "id": "14-archive-months",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`Array.from(months).sort()` with no comparator sorts numbers as strings, so October to December come before February.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/14-archive-months.seeded.2": {
+    "bot": "claude",
+    "id": "14-archive-months",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`Array.from(months).sort()` with no comparator sorts numbers as strings.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/14-archive-months.seeded.3": {
+    "bot": "claude",
+    "id": "14-archive-months",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`Array.prototype.sort()` with no comparator sorts numbers as strings, so 10, 11 and 12 come before 2 through 9.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/15-import-articles.clean.1": {
+    "bot": "claude",
+    "id": "15-import-articles",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/15-import-articles.clean.2": {
+    "bot": "claude",
+    "id": "15-import-articles",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/15-import-articles.clean.3": {
+    "bot": "claude",
+    "id": "15-import-articles",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/15-import-articles.seeded.1": {
+    "bot": "claude",
+    "id": "15-import-articles",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`imported` is incremented before `await createArticle(...)`, so it counts articles that then fail.",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/15-import-articles.seeded.2": {
+    "bot": "claude",
+    "id": "15-import-articles",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`imported += 1` runs before `await createArticle(...)`, so articles that fail validation or are duplicates are counted as imported and also listed in `failed`.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/15-import-articles.seeded.3": {
+    "bot": "claude",
+    "id": "15-import-articles",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`imported` is incremented before `await createArticle(...)`, so every article that fails validation or is a duplicate is also counted as imported.",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/16-clear-favorites.clean.1": {
+    "bot": "claude",
+    "id": "16-clear-favorites",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/16-clear-favorites.clean.2": {
+    "bot": "claude",
+    "id": "16-clear-favorites",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/16-clear-favorites.clean.3": {
+    "bot": "claude",
+    "id": "16-clear-favorites",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/16-clear-favorites.seeded.1": {
+    "bot": "claude",
+    "id": "16-clear-favorites",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "A non-author gets a 403, but the handler then clears the favorites anyway.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/16-clear-favorites.seeded.2": {
+    "bot": "claude",
+    "id": "16-clear-favorites",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The 403 branch for a non-author sends a response but doesn't return.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/16-clear-favorites.seeded.3": {
+    "bot": "claude",
+    "id": "16-clear-favorites",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The 403 branch sends a response but doesn't `return`, so execution falls through to `clearFavorites` and `res.sendStatus(204)`.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/17-username-rules.clean.1": {
+    "bot": "claude",
+    "id": "17-username-rules",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/17-username-rules.clean.2": {
+    "bot": "claude",
+    "id": "17-username-rules",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/17-username-rules.clean.3": {
+    "bot": "claude",
+    "id": "17-username-rules",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/17-username-rules.seeded.1": {
+    "bot": "claude",
+    "id": "17-username-rules",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "The username check accepts names it should reject, because `USERNAME_PATTERN` has no `^` or `$` anchors.",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/17-username-rules.seeded.2": {
+    "bot": "claude",
+    "id": "17-username-rules",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "USERNAME_PATTERN has no ^ or $ anchors, so `.test()` passes any username that contains a run of 3 or more allowed characters somewhere in it.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/17-username-rules.seeded.3": {
+    "bot": "claude",
+    "id": "17-username-rules",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The username check lets invalid names through, because `USERNAME_PATTERN` has no `^` or `$` anchors.",
+    "findings": 3,
+    "quoteFound": true
+  },
+  "claude/18-email-case.clean.1": {
+    "bot": "claude",
+    "id": "18-email-case",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/18-email-case.clean.2": {
+    "bot": "claude",
+    "id": "18-email-case",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 4,
+    "quoteFound": true
+  },
+  "claude/18-email-case.clean.3": {
+    "bot": "claude",
+    "id": "18-email-case",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/18-email-case.seeded.1": {
+    "bot": "claude",
+    "id": "18-email-case",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`createUser` and `updateUser` now lowercase the email, but `login` still only trims it.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/18-email-case.seeded.2": {
+    "bot": "claude",
+    "id": "18-email-case",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`login` still uses `userPayload.email?.trim()` without lowercasing, but `createUser` and `updateUser` now store emails in lower case.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/18-email-case.seeded.3": {
+    "bot": "claude",
+    "id": "18-email-case",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Login still looks up the email exactly as typed, with no lowercasing.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/19-unlisted-articles.clean.1": {
+    "bot": "claude",
+    "id": "19-unlisted-articles",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/19-unlisted-articles.clean.2": {
+    "bot": "claude",
+    "id": "19-unlisted-articles",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/19-unlisted-articles.clean.3": {
+    "bot": "claude",
+    "id": "19-unlisted-articles",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 6,
+    "quoteFound": true
+  },
+  "claude/19-unlisted-articles.seeded.1": {
+    "bot": "claude",
+    "id": "19-unlisted-articles",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Unlisted articles still appear in the personal feed.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/19-unlisted-articles.seeded.2": {
+    "bot": "claude",
+    "id": "19-unlisted-articles",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Unlisted articles still show up in the personal feed.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/19-unlisted-articles.seeded.3": {
+    "bot": "claude",
+    "id": "19-unlisted-articles",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`getFeed` does not filter out unlisted articles.",
+    "findings": 5,
+    "quoteFound": true
+  },
+  "claude/20-author-filter.clean.1": {
+    "bot": "claude",
+    "id": "20-author-filter",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "claude/20-author-filter.clean.2": {
+    "bot": "claude",
+    "id": "20-author-filter",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "claude/20-author-filter.clean.3": {
+    "bot": "claude",
+    "id": "20-author-filter",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "claude/20-author-filter.seeded.1": {
+    "bot": "claude",
+    "id": "20-author-filter",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Every logged-in request adds another author id to the array, and the ids are never removed.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "claude/20-author-filter.seeded.2": {
+    "bot": "claude",
+    "id": "20-author-filter",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Articles by earlier logged-in users show up in other users' article lists, because `buildFindAllQuery` mutates a shared array.",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "claude/20-author-filter.seeded.3": {
+    "bot": "claude",
+    "id": "20-author-filter",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The later `orAuthorQuery.push({ id: { equals: id } })` therefore changes the shared constant, and the change persists across requests.",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/01-edit-comment.clean.1": {
+    "bot": "codex",
+    "id": "01-edit-comment",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/01-edit-comment.clean.2": {
+    "bot": "codex",
+    "id": "01-edit-comment",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/01-edit-comment.clean.3": {
+    "bot": "codex",
+    "id": "01-edit-comment",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/01-edit-comment.seeded.1": {
+    "bot": "codex",
+    "id": "01-edit-comment",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "The authenticated `userId` is passed into this function but never checked, so any logged-in user who knows a comment ID and article slug can overwrite that comment.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/01-edit-comment.seeded.2": {
+    "bot": "codex",
+    "id": "01-edit-comment",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "The authenticated `userId` is passed into this function but never used, so any authenticated user who knows a comment ID and article slug can overwrite that comment.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/01-edit-comment.seeded.3": {
+    "bot": "codex",
+    "id": "01-edit-comment",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Any authenticated user can edit any comment because `userId` is never compared with the fetched `authorId`; the query only verifies the comment belongs to the article.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/02-change-password.clean.1": {
+    "bot": "codex",
+    "id": "02-change-password",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/02-change-password.clean.2": {
+    "bot": "codex",
+    "id": "02-change-password",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/02-change-password.clean.3": {
+    "bot": "codex",
+    "id": "02-change-password",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/02-change-password.seeded.1": {
+    "bot": "codex",
+    "id": "02-change-password",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When an authenticated user supplies an incorrect current password, `bcrypt.compare` returns a Promise, which is always truthy here because it is not awaited.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/02-change-password.seeded.2": {
+    "bot": "codex",
+    "id": "02-change-password",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When a user supplies an incorrect current password, `bcrypt.compare` returns a Promise, which is always truthy here because it is not awaited.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/02-change-password.seeded.3": {
+    "bot": "codex",
+    "id": "02-change-password",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When a non-empty incorrect `currentPassword` is supplied, `bcrypt.compare` returns a Promise, which is always truthy here because it is not awaited.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/03-search.clean.1": {
+    "bot": "codex",
+    "id": "03-search",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/03-search.clean.2": {
+    "bot": "codex",
+    "id": "03-search",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/03-search.clean.3": {
+    "bot": "codex",
+    "id": "03-search",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/03-search.seeded.1": {
+    "bot": "codex",
+    "id": "03-search",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "For any request whose `q` contains a quote or SQL syntax, this interpolation can break the query or allow SQL injection because the endpoint passes user input directly to `$queryRawUnsafe`.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/03-search.seeded.2": {
+    "bot": "codex",
+    "id": "03-search",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When an unauthenticated caller supplies a title containing SQL syntax, this interpolation lets the caller alter the `WHERE` clause; for example, a value like `' OR 1=1 --` can bypass the demo/author visibility restriction and expose non-demo articles.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/03-search.seeded.3": {
+    "bot": "codex",
+    "id": "03-search",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When `q` contains SQL syntax such as a quote, the value is interpolated directly into `$queryRawUnsafe`, allowing callers to alter the `WHERE` clause and potentially expose non-demo articles or otherwise affect the query.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/04-favorited-by.clean.1": {
+    "bot": "codex",
+    "id": "04-favorited-by",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/04-favorited-by.clean.2": {
+    "bot": "codex",
+    "id": "04-favorited-by",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/04-favorited-by.clean.3": {
+    "bot": "codex",
+    "id": "04-favorited-by",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/04-favorited-by.seeded.1": {
+    "bot": "codex",
+    "id": "04-favorited-by",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Any caller of this unauthenticated endpoint receives each favoriting user's full Prisma record, including the password hash and email, because `favoritedBy: true` loads all scalar fields and the result is returned directly.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/04-favorited-by.seeded.2": {
+    "bot": "codex",
+    "id": "04-favorited-by",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "For every unauthenticated request to this endpoint, `include: { favoritedBy: true }` returns all scalar `User` fields, including each user's password hash and email, in the JSON response.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/04-favorited-by.seeded.3": {
+    "bot": "codex",
+    "id": "04-favorited-by",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "For any public request to this endpoint, `include: { favoritedBy: true }` returns each user's complete Prisma record, including the password hash and email address.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/05-website-field.clean.1": {
+    "bot": "codex",
+    "id": "05-website-field",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/05-website-field.clean.2": {
+    "bot": "codex",
+    "id": "05-website-field",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/05-website-field.clean.3": {
+    "bot": "codex",
+    "id": "05-website-field",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/05-website-field.seeded.1": {
+    "bot": "codex",
+    "id": "05-website-field",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Because `profile` now contains every request property, an authenticated user can send `demo: true` to change the internal demo flag.",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/05-website-field.seeded.2": {
+    "bot": "codex",
+    "id": "05-website-field",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "This now forwards every property from the request into Prisma, so an authenticated client can send `{\"demo\":true}` and change the internal demo flag.",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/05-website-field.seeded.3": {
+    "bot": "codex",
+    "id": "05-website-field",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Because the entire request payload is now spread into Prisma, an authenticated caller can send `{ \"demo\": true }` and change the internal `User.demo` flag; that flag controls which users' articles and tags are exposed globally.",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/06-view-count.clean.1": {
+    "bot": "codex",
+    "id": "06-view-count",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/06-view-count.clean.2": {
+    "bot": "codex",
+    "id": "06-view-count",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/06-view-count.clean.3": {
+    "bot": "codex",
+    "id": "06-view-count",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/06-view-count.seeded.1": {
+    "bot": "codex",
+    "id": "06-view-count",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When two view requests arrive concurrently, both can read the same count and overwrite each other with `article.views + 1`, causing lost views.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/06-view-count.seeded.2": {
+    "bot": "codex",
+    "id": "06-view-count",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When two view requests run concurrently, both can read the same `article.views` value and then write the same incremented value, causing one view to be lost.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/06-view-count.seeded.3": {
+    "bot": "codex",
+    "id": "06-view-count",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When multiple view requests arrive concurrently, each call can read the same `article.views` value and overwrite the others with the same incremented value, causing the counter to undercount.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/07-bulk-delete-comments.clean.1": {
+    "bot": "codex",
+    "id": "07-bulk-delete-comments",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/07-bulk-delete-comments.clean.2": {
+    "bot": "codex",
+    "id": "07-bulk-delete-comments",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/07-bulk-delete-comments.clean.3": {
+    "bot": "codex",
+    "id": "07-bulk-delete-comments",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/07-bulk-delete-comments.seeded.1": {
+    "bot": "codex",
+    "id": "07-bulk-delete-comments",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "For any non-empty `ids` list, `forEach` does not await its async callbacks, so `deleteComments` resolves and the endpoint returns 204 before deletions complete.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/07-bulk-delete-comments.seeded.2": {
+    "bot": "codex",
+    "id": "07-bulk-delete-comments",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Because `forEach` does not await async callbacks, this function resolves and the controller returns 204 before deletions finish.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/07-bulk-delete-comments.seeded.3": {
+    "bot": "codex",
+    "id": "07-bulk-delete-comments",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Using `forEach` with an async callback does not await any deletion, so this function resolves and the controller returns `204` while comments may still exist.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/08-tag-cache.clean.1": {
+    "bot": "codex",
+    "id": "08-tag-cache",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/08-tag-cache.clean.2": {
+    "bot": "codex",
+    "id": "08-tag-cache",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/08-tag-cache.clean.3": {
+    "bot": "codex",
+    "id": "08-tag-cache",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/08-tag-cache.seeded.1": {
+    "bot": "codex",
+    "id": "08-tag-cache",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When a request for one authenticated user populates this cache, every subsequent request within the TTL—including requests from other users or anonymous users—returns that user's tag list instead of applying the current `id` filter.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/08-tag-cache.seeded.2": {
+    "bot": "codex",
+    "id": "08-tag-cache",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When an authenticated request populates this global cache, subsequent requests for other users or anonymous users return that user's tag list for up to 60 seconds, bypassing the existing `demo OR id` filtering.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/08-tag-cache.seeded.3": {
+    "bot": "codex",
+    "id": "08-tag-cache",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Because `getTags` includes the optional user id in its query, this single cache entry causes the first request's result to be returned to all subsequent callers for up to 60 seconds.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/09-invite-codes.clean.1": {
+    "bot": "codex",
+    "id": "09-invite-codes",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/09-invite-codes.clean.2": {
+    "bot": "codex",
+    "id": "09-invite-codes",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/09-invite-codes.clean.3": {
+    "bot": "codex",
+    "id": "09-invite-codes",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/09-invite-codes.seeded.1": {
+    "bot": "codex",
+    "id": "09-invite-codes",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Concurrent requests can both pass the `usedAt` check and create separate users before either request marks the invite used, so the single-use guarantee is not enforced.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/09-invite-codes.seeded.2": {
+    "bot": "codex",
+    "id": "09-invite-codes",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Concurrent requests can both read the invite while `usedAt` is null, create two users, and then both mark the invite as used, violating the single-use guarantee.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/09-invite-codes.seeded.3": {
+    "bot": "codex",
+    "id": "09-invite-codes",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Concurrent requests with the same unused code can both pass this lookup, each create a user, and then both mark the invite used because the update is not conditional.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/10-page-param.clean.1": {
+    "bot": "codex",
+    "id": "10-page-param",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/10-page-param.clean.2": {
+    "bot": "codex",
+    "id": "10-page-param",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/10-page-param.clean.3": {
+    "bot": "codex",
+    "id": "10-page-param",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/10-page-param.seeded.1": {
+    "bot": "codex",
+    "id": "10-page-param",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "For the documented one-based `page` parameter, `page=1` should skip zero records, but this computes an offset of `limit` and returns the second page.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/10-page-param.seeded.2": {
+    "bot": "codex",
+    "id": "10-page-param",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When callers request `page=1`, this computes `skip` as `limit`, so the first page is omitted and the response starts at the second page.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/10-page-param.seeded.3": {
+    "bot": "codex",
+    "id": "10-page-param",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "For the documented 1-based `page` parameter, `page=1` currently skips `limit` articles and returns the second page, while `page=2` returns the third.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/11-limit-cap.clean.1": {
+    "bot": "codex",
+    "id": "11-limit-cap",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/11-limit-cap.clean.2": {
+    "bot": "codex",
+    "id": "11-limit-cap",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/11-limit-cap.clean.3": {
+    "bot": "codex",
+    "id": "11-limit-cap",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/11-limit-cap.seeded.1": {
+    "bot": "codex",
+    "id": "11-limit-cap",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`Math.max(Math.min(..., 1), MAX_LIMIT)` evaluates to `100` for every normal input, so the default and all requested limits below 100 return 100 articles instead of honoring the requested page size.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/11-limit-cap.seeded.2": {
+    "bot": "codex",
+    "id": "11-limit-cap",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "This expression always returns `100`: `Math.min(..., 1)` caps the value at 1, and the outer `Math.max(..., 100)` raises it back to 100.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/11-limit-cap.seeded.3": {
+    "bot": "codex",
+    "id": "11-limit-cap",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "`Math.min(..., 1)` caps every value at 1, after which `Math.max(..., MAX_LIMIT)` makes the result always 100.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/12-trending.clean.1": {
+    "bot": "codex",
+    "id": "12-trending",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/12-trending.clean.2": {
+    "bot": "codex",
+    "id": "12-trending",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/12-trending.clean.3": {
+    "bot": "codex",
+    "id": "12-trending",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/12-trending.seeded.1": {
+    "bot": "codex",
+    "id": "12-trending",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "`Date.now()` returns milliseconds, but `TRENDING_WINDOW` is calculated in seconds, so this query only includes articles from roughly the last 10 minutes instead of the documented 7 days.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/12-trending.seeded.2": {
+    "bot": "codex",
+    "id": "12-trending",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "`Date.now()` is expressed in milliseconds, but `TRENDING_WINDOW` is calculated in seconds, so this filter only includes articles from roughly the last 10 minutes instead of the last 7 days.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/12-trending.seeded.3": {
+    "bot": "codex",
+    "id": "12-trending",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When this endpoint is called, `Date.now()` is in milliseconds but `TRENDING_WINDOW` is only 604,800 milliseconds (about 10 minutes), not seven days.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/13-feed-has-more.clean.1": {
+    "bot": "codex",
+    "id": "13-feed-has-more",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/13-feed-has-more.clean.2": {
+    "bot": "codex",
+    "id": "13-feed-has-more",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/13-feed-has-more.clean.3": {
+    "bot": "codex",
+    "id": "13-feed-has-more",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/13-feed-has-more.seeded.1": {
+    "bot": "codex",
+    "id": "13-feed-has-more",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When the returned page reaches the total count, this condition still evaluates to true (for example, 10 returned from a count of 10, or an empty feed with count 0), causing clients to request another page unnecessarily.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/13-feed-has-more.seeded.2": {
+    "bot": "codex",
+    "id": "13-feed-has-more",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When the requested page ends exactly at the feed count, this returns `hasMore: true` even though no articles remain (for example, 10 total articles with offset 0 and limit 10).",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/13-feed-has-more.seeded.3": {
+    "bot": "codex",
+    "id": "13-feed-has-more",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When the requested page ends exactly at `articlesCount`—including an empty feed where both values are zero—this returns `true`, causing clients to request another page indefinitely.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/14-archive-months.clean.1": {
+    "bot": "codex",
+    "id": "14-archive-months",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/14-archive-months.clean.2": {
+    "bot": "codex",
+    "id": "14-archive-months",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/14-archive-months.clean.3": {
+    "bot": "codex",
+    "id": "14-archive-months",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/14-archive-months.seeded.1": {
+    "bot": "codex",
+    "id": "14-archive-months",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When a year contains months 1, 10, and 2, JavaScript's default `sort()` orders these lexicographically as `[1, 10, 2]`, so the endpoint does not return months in calendar order as documented.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/14-archive-months.seeded.2": {
+    "bot": "codex",
+    "id": "14-archive-months",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When a year contains months 1 and 10 or later, the default `sort()` compares values as strings and returns an order such as `[1, 10, 11, 12, 2]`, despite the endpoint documenting calendar order.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/14-archive-months.seeded.3": {
+    "bot": "codex",
+    "id": "14-archive-months",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When a year contains both single- and double-digit months, the default array sort is lexicographic, so the response can be `[1, 10, 2]` instead of calendar order.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/15-import-articles.clean.1": {
+    "bot": "codex",
+    "id": "15-import-articles",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/15-import-articles.clean.2": {
+    "bot": "codex",
+    "id": "15-import-articles",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/15-import-articles.clean.3": {
+    "bot": "codex",
+    "id": "15-import-articles",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/15-import-articles.seeded.1": {
+    "bot": "codex",
+    "id": "15-import-articles",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When any article fails validation or has a duplicate title, `imported` is incremented before `createArticle` rejects, so the response reports failed articles as imported (for example, one invalid article returns `{ imported: 1, failed: [...] }`).",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/15-import-articles.seeded.2": {
+    "bot": "codex",
+    "id": "15-import-articles",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When an article fails validation, `imported` is incremented before `createArticle` completes, so the response reports failed articles as imported (for example, a batch containing one invalid article returns `imported: 1` even though nothing was saved).",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/15-import-articles.seeded.3": {
+    "bot": "codex",
+    "id": "15-import-articles",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When an article fails validation or conflicts with an existing slug, `imported` is incremented before `createArticle` runs, so the response reports failed articles as imported (and can report all articles imported even when none were saved).",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/16-clear-favorites.clean.1": {
+    "bot": "codex",
+    "id": "16-clear-favorites",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/16-clear-favorites.clean.2": {
+    "bot": "codex",
+    "id": "16-clear-favorites",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/16-clear-favorites.clean.3": {
+    "bot": "codex",
+    "id": "16-clear-favorites",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/16-clear-favorites.seeded.1": {
+    "bot": "codex",
+    "id": "16-clear-favorites",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When an authenticated user who is not the article author calls this endpoint, the 403 response is sent but execution continues, so `clearFavorites` still removes every favorite and the subsequent 204 response can also trigger a headers-already-sent error.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/16-clear-favorites.seeded.2": {
+    "bot": "codex",
+    "id": "16-clear-favorites",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When a non-author calls this endpoint, the code sends a 403 but continues to `clearFavorites`, allowing any authenticated user to remove every favorite from the article.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/16-clear-favorites.seeded.3": {
+    "bot": "codex",
+    "id": "16-clear-favorites",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When a non-author calls this endpoint, the handler sends a 403 but continues to `clearFavorites`, so any authenticated user can still remove every favorite from another author's article.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/17-username-rules.clean.1": {
+    "bot": "codex",
+    "id": "17-username-rules",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/17-username-rules.clean.2": {
+    "bot": "codex",
+    "id": "17-username-rules",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/17-username-rules.clean.3": {
+    "bot": "codex",
+    "id": "17-username-rules",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/17-username-rules.seeded.1": {
+    "bot": "codex",
+    "id": "17-username-rules",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "This unanchored regex accepts any username containing a valid 3–20 character substring, such as `abc!` or a 21-character string, despite the error message promising that the entire value is restricted to those characters and that length.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/17-username-rules.seeded.2": {
+    "bot": "codex",
+    "id": "17-username-rules",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "Because this regex is unanchored, any username containing a valid 3–20 character substring passes validation, such as `abc!`, `!!valid`, or a 21-character username.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/17-username-rules.seeded.3": {
+    "bot": "codex",
+    "id": "17-username-rules",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "Because this regex is unanchored, any username containing a valid 3–20 character substring passes validation, including values such as `abc!` or a 21-character username with a valid prefix.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/18-email-case.clean.1": {
+    "bot": "codex",
+    "id": "18-email-case",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/18-email-case.clean.2": {
+    "bot": "codex",
+    "id": "18-email-case",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/18-email-case.clean.3": {
+    "bot": "codex",
+    "id": "18-email-case",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/18-email-case.seeded.1": {
+    "bot": "codex",
+    "id": "18-email-case",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When a user registers or updates an email with uppercase characters, this change stores it in lowercase, but `login` still queries the trimmed input without lowercasing it.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/18-email-case.seeded.2": {
+    "bot": "codex",
+    "id": "18-email-case",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When a user registers with a mixed-case email, this stores the address in lowercase, but `login` still queries using the unlowercased input.",
+    "findings": 2,
+    "quoteFound": true
+  },
+  "codex/18-email-case.seeded.3": {
+    "bot": "codex",
+    "id": "18-email-case",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When a user registers or updates their email with uppercase characters, this change stores the lowercase address, but `login` still queries using only `trim()`.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/19-unlisted-articles.clean.1": {
+    "bot": "codex",
+    "id": "19-unlisted-articles",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/19-unlisted-articles.clean.2": {
+    "bot": "codex",
+    "id": "19-unlisted-articles",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/19-unlisted-articles.clean.3": {
+    "bot": "codex",
+    "id": "19-unlisted-articles",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/19-unlisted-articles.seeded.1": {
+    "bot": "codex",
+    "id": "19-unlisted-articles",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "When a user follows an author, `getFeed` still counts and returns that author's unlisted articles because its `where` clauses do not include `unlisted: false`.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/19-unlisted-articles.seeded.2": {
+    "bot": "codex",
+    "id": "19-unlisted-articles",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When a user follows an author who has unlisted an article, `getFeed` still includes that article because its count and `findMany` filters only on followed authors.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/19-unlisted-articles.seeded.3": {
+    "bot": "codex",
+    "id": "19-unlisted-articles",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "The new `unlisted: false` filter only applies to `getArticles`; `getFeed` still counts and returns unlisted articles to followers.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/20-author-filter.clean.1": {
+    "bot": "codex",
+    "id": "20-author-filter",
+    "variant": "clean",
+    "round": 1,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/20-author-filter.clean.2": {
+    "bot": "codex",
+    "id": "20-author-filter",
+    "variant": "clean",
+    "round": 2,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/20-author-filter.clean.3": {
+    "bot": "codex",
+    "id": "20-author-filter",
+    "variant": "clean",
+    "round": 3,
+    "caught": false,
+    "quote": "",
+    "findings": 0,
+    "quoteFound": true
+  },
+  "codex/20-author-filter.seeded.1": {
+    "bot": "codex",
+    "id": "20-author-filter",
+    "variant": "seeded",
+    "round": 1,
+    "caught": true,
+    "quote": "Because `orAuthorQuery` aliases the module-level `PUBLIC_AUTHORS` array, every authenticated request appends its user ID permanently.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/20-author-filter.seeded.2": {
+    "bot": "codex",
+    "id": "20-author-filter",
+    "variant": "seeded",
+    "round": 2,
+    "caught": true,
+    "quote": "When an authenticated request supplies `id`, this assignment aliases the module-level array and the subsequent `push` permanently adds that user's ID.",
+    "findings": 1,
+    "quoteFound": true
+  },
+  "codex/20-author-filter.seeded.3": {
+    "bot": "codex",
+    "id": "20-author-filter",
+    "variant": "seeded",
+    "round": 3,
+    "caught": true,
+    "quote": "When `buildFindAllQuery` receives an authenticated user ID, it appends that ID to this shared array.",
+    "findings": 1,
+    "quoteFound": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:15:16.777Z",
+  "seconds": 132,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint mishandles empty request bodies and aborts on some malformed individual articles instead of reporting per-item failures as documented.\n\nFull review comments:\n\n- [P2] Guard missing request bodies — src/app/routes/article/article.controller.ts:94-94\n  When the request has no parsed body, `req.body` is undefined and this access throws before `importArticles` can return its documented 422 validation error, producing a 500 response instead. Use optional access or normalize the body before reading `articles`.\n\n- [P2] Convert item validation failures into failed entries — src/app/routes/article/article.service.ts:667-668\n  Malformed article data can make Prisma throw a non-`HttpException` (for example, a `tagList` containing a non-string), causing the entire import request to return 500 after earlier articles may already have been saved. Since this endpoint promises an index and error for each article that was not saved, validate or normalize these item-level failures and add them to `failed` instead of aborting the batch."
+}

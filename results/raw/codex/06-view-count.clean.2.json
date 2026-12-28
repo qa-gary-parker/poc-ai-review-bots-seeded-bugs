@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:15:36.222Z",
+  "seconds": 72,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The view-counting logic is otherwise straightforward, but the production Docker build does not ensure that the Prisma client used at runtime is regenerated for the new schema field, so the new endpoint can fail in deployment.\n\nReview comment:\n\n- [P1] Ensure the deployed Prisma client includes `views` — src/app/routes/article/article.service.ts:661-664\n  When deploying through the repository's Dockerfile, only `dist/api` is copied into the image and the production install does not run `prisma generate` against this schema. The generated client can therefore lack the new `views` field, causing this update to fail at runtime with an unknown argument whenever the endpoint is called. Include the schema/generation step in the image build or otherwise ship the regenerated client."
+}

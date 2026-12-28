@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:49:58.905Z",
+  "seconds": 32,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The patch introduces lowercase email storage without applying the same normalization to login lookup, breaking authentication for mixed-case email inputs.\n\nReview comment:\n\n- [P1] Normalize emails during login — src/app/routes/auth/auth.service.ts:39-39\n  When a user registers or updates an email with uppercase characters, this change stores it in lowercase, but `login` still queries the trimmed input without lowercasing it. Logging in with the same mixed-case address will therefore fail to find the account; normalize the login email consistently."
+}

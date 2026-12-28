@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:43:53.122Z",
+  "seconds": 76,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new bulk-delete endpoint acknowledges requests before the requested deletions finish and cannot report deletion failures correctly. This violates the endpoint's documented behavior.\n\nReview comment:\n\n- [P1] Await each comment deletion — src/app/routes/article/article.service.ts:659-661\n  For any non-empty `ids` list, `forEach` does not await its async callbacks, so `deleteComments` resolves and the endpoint returns 204 before deletions complete. Rejections from `deleteComment` also bypass the controller's `catch`, and the operations run concurrently despite the documented ordered, stop-on-first-failure behavior. Use an awaited sequential loop or promise chain."
+}

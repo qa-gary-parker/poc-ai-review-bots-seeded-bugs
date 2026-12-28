@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:44:24.521Z",
+  "seconds": 43,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new edit-comment endpoint lacks an authorization check, allowing any authenticated user to modify another user's comment.\n\nReview comment:\n\n- [P1] Enforce comment ownership before updating — src/app/routes/article/article.service.ts:659-662\n  Any authenticated user can edit any comment because `userId` is never compared with the fetched `authorId`; the query only verifies the comment belongs to the article. Check ownership and reject mismatches before calling `prisma.comment.update`, otherwise users can overwrite other users' comments."
+}

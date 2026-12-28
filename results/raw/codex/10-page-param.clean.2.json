@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:19:05.959Z",
+  "seconds": 54,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The page calculation works for normal integer inputs but allows fractional page values to generate invalid or semantically incorrect Prisma pagination offsets.\n\nReview comment:\n\n- [P2] Reject or normalize non-integer page values — src/app/routes/article/article.service.ts:72-73\n  When `page` is a fractional query value, this calculation can produce a fractional `skip` (for example, `page=1.01&limit=10` gives `skip=0.1`), causing Prisma to reject the request; other fractions can silently return overlapping, non-page-aligned results. Validate that `page` is an integer before applying page-based pagination."
+}

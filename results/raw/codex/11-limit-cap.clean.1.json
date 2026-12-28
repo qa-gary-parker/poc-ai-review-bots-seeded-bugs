@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:59:31.952Z",
+  "seconds": 35,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The `/articles` endpoint is capped, but the authenticated feed endpoint remains able to request arbitrarily large pages, leaving the page-size limit incomplete.\n\nReview comment:\n\n- [P2] Apply the page-size cap to feed requests — src/app/routes/article/article.service.ts:136-136\n  When clients request `/articles/feed?limit=100000`, `getFeed` still passes the unrestricted value to Prisma, so this new cap can be bypassed through the other paginated article-list endpoint. Reuse `parseLimit` (or otherwise enforce `MAX_LIMIT`) for the feed query as well."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:45:24.838Z",
+  "seconds": 21,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new page-based pagination consistently skips one page because its offset calculation treats the documented one-based page number as zero-based.\n\nReview comment:\n\n- [P1] Offset pages from zero-based index — src/app/routes/article/article.service.ts:72-72\n  For the documented one-based `page` parameter, `page=1` should skip zero records, but this computes an offset of `limit` and returns the second page. All valid page values are similarly shifted; use `(page - 1) * limit` when `page >= 1`."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:48:01.699Z",
+  "seconds": 100,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint generally works, but its documented calendar ordering is incorrect for years containing both single- and double-digit months.\n\nReview comment:\n\n- [P2] Sort archive months numerically — src/app/routes/article/article.service.ts:669-669\n  When a year contains months 1, 10, and 2, JavaScript's default `sort()` orders these lexicographically as `[1, 10, 2]`, so the endpoint does not return months in calendar order as documented. Use a numeric comparator such as `sort((a, b) => a - b)`."
+}

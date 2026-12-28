@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:54:11.192Z",
+  "seconds": 23,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new username validation does not enforce the stated allowed-character and length constraints because the regex matches substrings rather than the complete username.\n\nReview comment:\n\n- [P1] Anchor the username regex to validate the whole value — src/app/routes/auth/auth.service.ts:9-9\n  Because this regex is unanchored, any username containing a valid 3–20 character substring passes validation, including values such as `abc!` or a 21-character username with a valid prefix. Anchor the pattern so every character and the total length are validated."
+}

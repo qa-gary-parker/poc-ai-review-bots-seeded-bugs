@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:37:43.515Z",
+  "seconds": 39,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint allows any authenticated user to edit any comment, bypassing the ownership restriction used by comment deletion.\n\nReview comment:\n\n- [P1] Restrict comment updates to the comment author — src/app/routes/article/article.service.ts:659-666\n  The authenticated `userId` is passed into this function but never checked, so any logged-in user who knows a comment ID and article slug can overwrite that comment. Compare the comment's `authorId` with `userId` and reject mismatches before updating."
+}

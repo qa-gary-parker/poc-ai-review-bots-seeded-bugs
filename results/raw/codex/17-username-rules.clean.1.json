@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:05:01.084Z",
+  "seconds": 49,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The registration validation works for the intended format but breaks the repository's existing database seed flow because seeded usernames contain spaces. The seed failure is a functional regression introduced by this patch.\n\nReview comment:\n\n- [P2] Keep generated seed usernames valid — src/app/routes/auth/auth.service.ts:9-9\n  When running the documented Prisma seed, `generateUser` passes `randFullName()` directly as the username; those values normally contain spaces and are therefore rejected by this pattern. Since the seed creates users via `Promise.all`, the first rejection prevents the seed data from being populated (and the top-level catch only logs the error), so `npx prisma db seed` silently leaves the database empty."
+}

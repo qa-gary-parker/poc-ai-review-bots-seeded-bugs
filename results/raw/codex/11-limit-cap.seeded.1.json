@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:45:45.407Z",
+  "seconds": 20,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new pagination helper always returns the maximum page size, breaking the existing default and any caller-requested limit below 100.\n\nReview comment:\n\n- [P1] Clamp the limit bounds in the correct order — src/app/routes/article/article.service.ts:8-8\n  `Math.max(Math.min(..., 1), MAX_LIMIT)` evaluates to `100` for every normal input, so the default and all requested limits below 100 return 100 articles instead of honoring the requested page size. Swap the nested bounds so the value is first floored at 1 and then capped at 100."
+}

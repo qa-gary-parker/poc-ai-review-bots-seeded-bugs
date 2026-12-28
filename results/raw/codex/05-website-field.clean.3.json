@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:01:25.997Z",
+  "seconds": 63,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The schema and update response support the new field, but normal user reads do not preserve or expose it, and users cannot clear an existing value.\n\nFull review comments:\n\n- [P1] Return website from all user reads — src/app/routes/auth/auth.service.ts:171-177\n  The new field is selected only by `updateUser`; after a user saves a website, `GET /user` and login still omit it, so the value disappears on refresh or re-authentication. Add `website` to the other user response selections and return mappings as well.\n\n- [P2] Allow clearing an existing website — src/app/routes/auth/auth.service.ts:168-169\n  When a user sends `website: \"\"` or `website: null` to remove an existing website, this truthiness check skips the update and leaves the old value stored. Check whether the property is present instead of whether it is truthy so nullable profile fields can be cleared."
+}

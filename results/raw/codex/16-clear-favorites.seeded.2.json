@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:06:36.575Z",
+  "seconds": 33,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint does not enforce its author-only authorization: unauthorized callers can still clear all favorites after receiving the 403 response.\n\nReview comment:\n\n- [P1] Return immediately after rejecting non-authors — src/app/routes/article/article.controller.ts:258-260\n  When a non-author calls this endpoint, the code sends a 403 but continues to `clearFavorites`, allowing any authenticated user to remove every favorite from the article. Return after sending the authorization failure so the mutation is never executed."
+}

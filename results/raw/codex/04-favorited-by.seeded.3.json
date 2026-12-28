@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:46:07.141Z",
+  "seconds": 38,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new public endpoint returns raw User records, exposing password hashes and other private fields. This is a security defect that must be fixed before the patch is considered correct.\n\nReview comment:\n\n- [P1] Do not expose full user records — src/app/routes/article/article.service.ts:657-657\n  For any public request to this endpoint, `include: { favoritedBy: true }` returns each user's complete Prisma record, including the password hash and email address. Select only safe public profile fields (or map users through the existing profile mapper) before returning them, since password hashes must never be exposed through an unauthenticated API."
+}

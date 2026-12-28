@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:17:14.490Z",
+  "seconds": 67,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new author-only endpoint correctly verifies article ownership, clears the implicit many-to-many favorites relation, and handles missing articles and unauthorized users appropriately."
+}

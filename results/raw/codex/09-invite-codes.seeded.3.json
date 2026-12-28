@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:49:48.364Z",
+  "seconds": 38,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new invite flow does not reliably enforce its single-use contract under concurrent requests and can create multiple users from one invite.\n\nReview comment:\n\n- [P1] Atomically claim the invite before creating the user — src/app/routes/auth/auth.service.ts:193-200\n  Concurrent requests with the same unused code can both pass this lookup, each create a user, and then both mark the invite used because the update is not conditional. This violates the single-use guarantee; claim the invite with an atomic conditional update and perform user creation plus invite consumption in a transaction."
+}

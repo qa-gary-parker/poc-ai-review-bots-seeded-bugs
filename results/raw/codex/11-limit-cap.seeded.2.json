@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:02:01.713Z",
+  "seconds": 25,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new limit parser reverses the clamp bounds, causing every article request to use a page size of 100. This breaks both the existing default behavior and explicit limit requests.\n\nReview comment:\n\n- [P1] Fix the limit clamp order — src/app/routes/article/article.service.ts:10-10\n  This expression always returns `100`: `Math.min(..., 1)` caps the value at 1, and the outer `Math.max(..., 100)` raises it back to 100. As a result, requests with limits such as 1, 10, or 50—and requests without a limit—return up to 100 articles instead of respecting the requested/default page size."
+}

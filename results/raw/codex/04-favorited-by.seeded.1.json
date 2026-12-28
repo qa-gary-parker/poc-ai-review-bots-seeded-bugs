@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:38:16.356Z",
+  "seconds": 46,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new public endpoint exposes complete user records, including password hashes and private account data. This is a security issue that must be fixed before the patch is considered correct.\n\nReview comment:\n\n- [P1] Return sanitized profiles instead of raw users — src/app/routes/article/article.service.ts:664-664\n  Any caller of this unauthenticated endpoint receives each favoriting user's full Prisma record, including the password hash and email, because `favoritedBy: true` loads all scalar fields and the result is returned directly. Select only public profile fields or map users through the existing profile mapper before responding."
+}

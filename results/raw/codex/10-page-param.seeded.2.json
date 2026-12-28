@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:01:36.923Z",
+  "seconds": 23,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new page-based pagination has an off-by-one error, causing every one-based page request to skip one page of results.\n\nReview comment:\n\n- [P1] Convert the one-based page to a zero-based offset — src/app/routes/article/article.service.ts:73-73\n  When callers request `page=1`, this computes `skip` as `limit`, so the first page is omitted and the response starts at the second page. Since the documented page numbering starts at 1, use `(page - 1) * limit` for the offset."
+}

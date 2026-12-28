@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:53:24.293Z",
+  "seconds": 79,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The migration and update path store the new field, but the rest of the authentication and profile response paths omit it. This makes the feature unavailable in normal registration, login, current-user, and public-profile flows.\n\nFull review comments:\n\n- [P1] Include website in all authentication user responses — src/app/routes/auth/auth.service.ts:169-177\n  The new field is only wired into `updateUser`; `createUser`, `login`, and `getCurrentUser` still omit it from their inputs/selections/returns. As a result, signup websites are silently discarded, and a saved website disappears after login or refreshing `GET /user`.\n\n- [P1] Expose website from the public profile mapper — src/prisma/schema.prisma:50-50\n  Adding the database column does not expose it through `/profiles/:username`: `profileMapper` still returns only `username`, `bio`, `image`, and `following`. Clients viewing another user's profile therefore never receive the newly stored website."
+}

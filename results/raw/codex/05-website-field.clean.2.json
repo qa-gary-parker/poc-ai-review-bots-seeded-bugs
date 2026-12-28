@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:14:24.463Z",
+  "seconds": 62,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The migration and update path store and return the website, but the field is omitted from the other authentication responses and public profile mappings. This makes the feature inconsistent and causes the value to disappear from normal API flows.\n\nFull review comments:\n\n- [P1] Include website in all auth user responses — src/app/routes/auth/auth.service.ts:177-177\n  After a user updates their website, `login` and `getCurrentUser` still omit it because their Prisma selections and response objects do not include this field. Consequently, the website disappears from the client after login or session refresh; add it consistently to the create, login, and current-user responses.\n\n- [P1] Expose website from public profile mappings — src/prisma/schema.prisma:50-50\n  The new database field is never included by `profileMapper`, so `GET /profiles/:username` and other public author/profile responses cannot expose the website even after it has been saved. Add `website` to the profile model and mapper so the new profile field is actually available to consumers."
+}

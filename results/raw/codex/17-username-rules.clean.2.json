@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:18:01.102Z",
+  "seconds": 46,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new validation breaks the repository's existing seed workflow and can be bypassed through the username update endpoint. Both paths should be brought into agreement with the new username constraint.\n\nFull review comments:\n\n- [P1] Keep the database seed compatible with username validation — src/app/routes/auth/auth.service.ts:54-58\n  The seed's `generateUser` passes `randFullName()` as the username, which normally contains a space and now fails this pattern. As a result, `npx prisma db seed` cannot create users and the seed exits after logging the error; sanitize or generate a valid username before calling `createUser`.\n\n- [P2] Apply the username rule to profile updates — src/app/routes/auth/auth.service.ts:54-58\n  This validation only runs in `createUser`, while `PUT /user` calls `updateUser` and still writes any supplied username directly. A user can therefore create a new invalid username (including spaces or over 20 characters) through the update endpoint, bypassing the restriction; validate update payloads with the same rule."
+}

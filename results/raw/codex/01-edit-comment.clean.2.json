@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:09:53.274Z",
+  "seconds": 47,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint updates the database and enforces ownership, but its response shape is inconsistent with the existing comment API and omits required author data.\n\nReview comment:\n\n- [P2] Return the comment author in the edit response — src/app/routes/article/article.service.ts:674-677\n  When a client edits a comment, this response contains only the comment fields and omits `author`, unlike both the create and list comment responses. Clients replacing their local comment with the PUT response will lose the author/profile data and may fail to render it; include the same author mapping used by the other comment endpoints."
+}

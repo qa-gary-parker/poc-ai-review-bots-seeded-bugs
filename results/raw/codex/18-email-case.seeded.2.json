@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:07:52.452Z",
+  "seconds": 56,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The change normalizes email values on write but not on login, breaking authentication for mixed-case input. It also does not account for PostgreSQL's case-sensitive uniqueness when existing mixed-case records are present.\n\nFull review comments:\n\n- [P1] Normalize email before login lookup — src/app/routes/auth/auth.service.ts:39-39\n  When a user registers with a mixed-case email, this stores the address in lowercase, but `login` still queries using the unlowercased input. Logging in with the same mixed-case address therefore returns an invalid-credentials error; apply the same normalization during login.\n\n- [P2] Preserve case-insensitive email uniqueness — src/app/routes/auth/auth.service.ts:39-39\n  With PostgreSQL's case-sensitive `String` uniqueness, an existing user with `Alice@example.com` is not found by `checkUserUniqueness` when registering `alice@example.com`, allowing two accounts for the same logical email after this change. The normalization needs a migration or case-insensitive uniqueness check/constraint for existing data."
+}

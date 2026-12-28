@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:58:49.830Z",
+  "seconds": 96,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The patch exposes an internal user field for modification through the profile update endpoint and does not consistently expose the newly added website field across user retrieval paths.\n\nFull review comments:\n\n- [P1] Restrict profile fields before updating the user — src/app/routes/auth/auth.service.ts:163-165\n  This now forwards every property from the request into Prisma, so an authenticated client can send `{\"demo\":true}` and change the internal demo flag. That causes the user's articles to be treated as demo content by the article and tag queries; keep the explicit allowlist and add only `website`.\n\n- [P2] Return the website from all user retrieval paths — src/app/routes/auth/auth.service.ts:167-173\n  Adding `website` only to the update response makes the field appear immediately after `PUT /user`, but `GET /user` and login still omit it, so the value disappears from the normal authenticated-user representation after a reload or re-login. Include it consistently in the other user selects and response mappers as well."
+}

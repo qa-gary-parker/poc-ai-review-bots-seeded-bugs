@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:01:13.803Z",
+  "seconds": 42,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new invite flow does not enforce single-use semantics under concurrent requests. The invite check, user creation, and invite update must be made atomic.\n\nReview comment:\n\n- [P1] Make invite redemption atomic — src/app/routes/auth/auth.service.ts:193-200\n  Concurrent requests can both read the invite while `usedAt` is null, create two users, and then both mark the invite as used, violating the single-use guarantee. Consume the invite with an atomic conditional update or wrap invite consumption and user creation in a transaction."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:17:13.648Z",
+  "seconds": 48,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The caching behavior works functionally, but the module-level cache grows without bound as distinct authenticated users access the endpoint. This can cause increasing memory usage in long-lived server processes.\n\nReview comment:\n\n- [P2] Bound the per-user tag cache — src/app/routes/tag/tag.service.ts:5-5\n  Each authenticated user ID adds an entry to this module-level `Map`, but expired entries are never removed unless that same user requests the endpoint again. Over a long-lived process with many users, this retains tag arrays indefinitely and causes unbounded memory growth; add eviction or use a bounded TTL cache."
+}

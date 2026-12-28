@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:57:13.289Z",
+  "seconds": 44,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new public endpoint exposes sensitive user fields, including password hashes. This security issue must be fixed before the patch is considered correct.\n\nReview comment:\n\n- [P1] Select only public fields for favorited users — src/app/routes/article/article.service.ts:655-657\n  For every unauthenticated request to this endpoint, `include: { favoritedBy: true }` returns all scalar `User` fields, including each user's password hash and email, in the JSON response. Select only safe public profile fields (or map through `profileMapper`) before returning these users."
+}

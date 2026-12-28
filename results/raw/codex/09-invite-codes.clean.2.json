@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:18:11.750Z",
+  "seconds": 58,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The invite claim and user creation are not atomic, so failures between those operations can permanently consume an invite without creating an account.\n\nReview comment:\n\n- [P2] Consume invites atomically with user creation — src/app/routes/auth/auth.service.ts:193-196\n  If the process or database connection fails after this update but before `createUser` completes, the invite remains marked as used even though no user was created; the rollback only runs when the process reaches the catch block. Wrap the invite claim and user creation in a database transaction so invite consumption cannot be lost on partial failures."
+}

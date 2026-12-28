@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:56:27.886Z",
+  "seconds": 80,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The caching behavior works functionally, but the unbounded process-wide map retains expired per-user entries forever, creating a memory-growth issue in long-lived servers.\n\nReview comment:\n\n- [P2] Evict expired user cache entries — src/app/routes/tag/tag.service.ts:5-5\n  Expired entries are only bypassed, never removed from this process-wide map. Since authenticated requests create one entry per distinct user ID, a long-running server with many users will retain all cached tag arrays indefinitely and grow memory without bound; add eviction or use a bounded/TTL cache implementation."
+}

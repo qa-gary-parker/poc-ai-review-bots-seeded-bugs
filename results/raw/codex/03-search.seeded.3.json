@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:45:28.404Z",
+  "seconds": 25,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new search endpoint constructs SQL with untrusted query-string input, introducing a SQL injection vulnerability and possible unauthorized article disclosure.\n\nReview comment:\n\n- [P1] Parameterize the search query — src/app/routes/article/article.service.ts:660-660\n  When `q` contains SQL syntax such as a quote, the value is interpolated directly into `$queryRawUnsafe`, allowing callers to alter the `WHERE` clause and potentially expose non-demo articles or otherwise affect the query. Use a parameterized raw query (or Prisma filters) and escape the `ILIKE` pattern."
+}

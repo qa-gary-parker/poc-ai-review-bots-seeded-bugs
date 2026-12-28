@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:54:43.242Z",
+  "seconds": 32,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The patch normalizes stored email addresses without applying the same normalization to login lookups, breaking authentication for users who enter their email with uppercase characters.\n\nReview comment:\n\n- [P1] Normalize email during login as well — src/app/routes/auth/auth.service.ts:39-39\n  When a user registers or updates their email with uppercase characters, this change stores the lowercase address, but `login` still queries using only `trim()`. Logging in with the same uppercase address therefore fails with a 403; normalize the login lookup consistently."
+}

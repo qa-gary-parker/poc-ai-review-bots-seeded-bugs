@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:57:02.573Z",
+  "seconds": 57,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new edit endpoint updates authorization and persistence correctly, but its response is inconsistent with the existing comment API shape and drops author information required by clients.\n\nReview comment:\n\n- [P2] Return the comment author in the update response — src/app/routes/article/article.service.ts:674-677\n  The updated comment response omits `author`, even though both the comment-list and create-comment endpoints return it as part of the comment shape. Clients replacing their local comment with this response will lose the author's profile/following data; include the author and map `following` consistently with the other comment endpoints."
+}

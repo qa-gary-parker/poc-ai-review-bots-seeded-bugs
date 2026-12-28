@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:45:03.993Z",
+  "seconds": 40,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new invitation flow does not reliably enforce its stated single-use behavior under concurrent requests or partial failures.\n\nReview comment:\n\n- [P1] Atomically consume the invite with user creation — src/app/routes/auth/auth.service.ts:193-200\n  Concurrent requests can both pass the `usedAt` check and create separate users before either request marks the invite used, so the single-use guarantee is not enforced. A failure after `createUser` also leaves the invite reusable; perform the conditional invite consumption and user creation in one transaction."
+}

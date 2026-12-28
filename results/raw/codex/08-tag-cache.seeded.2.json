@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:00:31.743Z",
+  "seconds": 36,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The cache is shared across requests even though the query result depends on the authenticated user ID. This changes the endpoint's filtering behavior and can leak user-specific tag names.\n\nReview comment:\n\n- [P1] Key the tag cache by user ID — src/app/routes/tag/tag.service.ts:8-9\n  When an authenticated request populates this global cache, subsequent requests for other users or anonymous users return that user's tag list for up to 60 seconds, bypassing the existing `demo OR id` filtering. This can expose tags from non-demo users' articles and also causes authenticated users to receive incorrect results; include `id` in the cache key or only cache the public result."
+}

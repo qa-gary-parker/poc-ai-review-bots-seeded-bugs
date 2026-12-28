@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:41:54.766Z",
+  "seconds": 75,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The patch introduces an authorization/data-integrity regression by allowing arbitrary user fields to be updated, and the new website value is not returned consistently by the user/profile APIs.\n\nFull review comments:\n\n- [P1] Restrict update fields to writable profile properties — src/app/routes/auth/auth.service.ts:164-164\n  Because `profile` now contains every request property, an authenticated user can send `demo: true` to change the internal demo flag. That flag controls which authors' articles and tags are exposed, so this lets regular users alter visibility; whitelist the intended editable fields, including `website`, instead of spreading the entire payload.\n\n- [P2] Return website from all user profile responses — src/app/routes/auth/auth.service.ts:173-173\n  The new field is selected only by `updateUser`; `createUser`, `login`, `getCurrentUser`, and the public profile mapper still omit it. As a result, a saved website disappears from normal login/current-user responses and is never exposed by public profiles, so include it consistently in the user/profile serializers."
+}

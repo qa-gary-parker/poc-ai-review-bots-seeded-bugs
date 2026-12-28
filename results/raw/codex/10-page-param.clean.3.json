@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:07:11.278Z",
+  "seconds": 53,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The normal positive-integer page path works, but unvalidated page input can generate invalid Prisma pagination arguments and cause the endpoint to fail with a server error.\n\nReview comment:\n\n- [P2] Validate page before calculating the offset — src/app/routes/article/article.service.ts:73-73\n  When `page` is a non-finite or fractional value (for example `page=1e309`, or `page=2.5&limit=3`), this calculation produces an invalid `skip` value and Prisma can reject the query, turning a malformed request into a 500 response. Validate that the page is a finite positive integer before using it, or fall back to the existing offset behavior."
+}

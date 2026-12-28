@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:44:23.406Z",
+  "seconds": 30,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The cache is shared across all callers even though the query result depends on the optional user ID, causing incorrect and potentially cross-user tag results for up to one minute.\n\nReview comment:\n\n- [P1] Key the tag cache by user ID — src/app/routes/tag/tag.service.ts:8-9\n  When a request for one authenticated user populates this cache, every subsequent request within the TTL—including requests from other users or anonymous users—returns that user's tag list instead of applying the current `id` filter. This can expose user-specific tags and makes the endpoint return incorrect results; cache entries must be separated by user ID (including the anonymous case)."
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T13:00:23.049Z",
+  "seconds": 79,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The new endpoint correctly retrieves favoriting users, handles missing articles with a 404, and does not expose sensitive user fields."
+}

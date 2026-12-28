@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-28T12:47:18.702Z",
+  "seconds": 71,
+  "tool": "v0.146.0",
+  "model": "gpt-5.6-luna",
+  "text": "The schema migration is valid, but the API does not consistently expose the new field and the update change allows callers to modify internal user attributes. Both issues affect runtime behavior and should be fixed.\n\nFull review comments:\n\n- [P2] Include website in all user representations — src/app/routes/auth/auth.service.ts:167-173\n  The new field is returned only by `updateUser`; `createUser`, `login`, `getCurrentUser`, and `profileMapper` still omit it, so a saved website disappears from normal user/profile responses and article authors. Add it to the other user projections/mappers as part of this feature.\n\n- [P1] Restrict profile updates to editable fields — src/app/routes/auth/auth.service.ts:151-165\n  Because the entire request payload is now spread into Prisma, an authenticated caller can send `{ \"demo\": true }` and change the internal `User.demo` flag; that flag controls which users' articles and tags are exposed globally. Keep an explicit allowlist and add only `website` rather than forwarding internal fields."
+}
